@@ -1,0 +1,634 @@
+"Name","State","Notes","User","Tags","Created","Runtime","Sweep","_current_progress_remaining","_custom_logger","_episode_num","_last_episode_starts","_last_obs","_last_original_obs","_logger","_n_calls","_n_updates","_num_timesteps_at_start","_stats_window_size","_total_timesteps","_vec_normalize_env","action_noise","action_space","algo","algorithm","batch_norm_stats","batch_norm_stats_target","batch_size","buffer_size","clip_range","clip_range_vf","device","difficulty","ent_coef","env","ep_info_buffer","ep_success_buffer","exploration_final_eps","exploration_fraction","exploration_initial_eps","exploration_rate","exploration_schedule","gae_lambda","gamma","gradient_steps","history_len","learning_rate","learning_starts","lr_schedule","max_grad_norm","n_envs","n_epochs","n_steps","normalize_advantage","num_timesteps","observation_space","optimize_memory_usage","policy","policy_class","policy_kwargs","q_net","q_net_target","replay_buffer","replay_buffer_class","replay_buffer_kwargs","rollout_buffer","rollout_buffer_class","rollout_buffer_kwargs","sde_sample_freq","seed","start_time","target_kl","target_update_interval","tau","tensorboard_log","timesteps","train_freq","use_sde","use_sde_at_warmup","verbose","vf_coef","terrain_mask","eval/mean_ep_length","eval/mean_reward","global_step","rollout/ep_len_mean","rollout/ep_rew_mean","rollout/exploration_rate","time/fps","train/approx_kl","train/clip_fraction","train/clip_range","train/entropy_loss","train/explained_variance","train/learning_rate","train/loss","train/policy_gradient_loss","train/value_loss"
+"dqn_maskedterrain_hard","finished","-","","","2026-09-05T09:54:20.000Z","1251","","1","False","0","[ True]","OrderedDict({'direction_to_goal': array([[ 0.9397934 , -0.34174305]], dtype=float32), 'distance_to_goal': array([[0.49658835]], dtype=float32), 'terrain_patch': array([[[[0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.33333334],
+         [0.        ],
+         [0.33333334],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.6666667 ],
+         [0.6666667 ],
+         [0.        ]],
+
+        [[0.6666667 ],
+         [1.        ],
+         [0.        ],
+         [1.        ],
+         [0.6666667 ],
+         [0.6666667 ],
+         [0.        ],
+         [1.        ],
+         [0.        ],
+         [0.6666667 ],
+         [0.33333334],
+         [0.6666667 ],
+         [0.        ]],
+
+        [[0.6666667 ],
+         [0.        ],
+         [0.33333334],
+         [0.        ],
+         [0.6666667 ],
+         [0.6666667 ],
+         [0.6666667 ],
+         [0.6666667 ],
+         [0.33333334],
+         [0.6666667 ],
+         [0.        ],
+         [0.        ],
+         [0.        ]],
+
+        [[0.6666667 ],
+         [1.        ],
+         [0.6666667 ],
+         [0.        ],
+         [1.        ],
+         [0.        ],
+         [0.6666667 ],
+         [0.33333334],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ]],
+
+        [[0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.33333334],
+         [0.        ],
+         [1.        ],
+         [0.6666667 ],
+         [0.6666667 ],
+         [0.6666667 ],
+         [0.        ]],
+
+        [[0.6666667 ],
+         [0.6666667 ],
+         [0.6666667 ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.6666667 ],
+         [0.        ],
+         [0.6666667 ],
+         [0.        ],
+         [0.        ]],
+
+        [[0.        ],
+         [0.6666667 ],
+         [0.6666667 ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.6666667 ],
+         [0.        ]],
+
+        [[0.        ],
+         [0.        ],
+         [1.        ],
+         [0.33333334],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.6666667 ],
+         [0.        ],
+         [0.        ],
+         [0.        ]],
+
+        [[0.        ],
+         [0.        ],
+         [0.        ],
+         [0.33333334],
+         [0.        ],
+         [0.33333334],
+         [0.        ],
+         [0.        ],
+         [1.        ],
+         [0.        ],
+         [0.6666667 ],
+         [0.6666667 ],
+         [0.        ]],
+
+        [[0.        ],
+         [0.6666667 ],
+         [0.33333334],
+         [0.6666667 ],
+         [0.        ],
+         [0.        ],
+         [0.6666667 ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.33333334],
+         [0.        ]],
+
+        [[0.        ],
+         [0.6666667 ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.6666667 ],
+         [1.        ],
+         [0.        ],
+         [1.        ],
+         [0.6666667 ],
+         [0.        ],
+         [0.6666667 ],
+         [0.        ]],
+
+        [[0.        ],
+         [0.33333334],
+         [0.        ],
+         [0.6666667 ],
+         [0.        ],
+         [0.6666667 ],
+         [0.        ],
+         [1.        ],
+         [0.        ],
+         [0.6666667 ],
+         [0.6666667 ],
+         [0.6666667 ],
+         [0.        ]],
+
+        [[1.        ],
+         [0.        ],
+         [0.33333334],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [1.        ],
+         [1.        ],
+         [0.        ],
+         [0.33333334],
+         [1.        ],
+         [0.33333334]]]], dtype=float32)})","None","<stable_baselines3.common.logger.Logger object at 0x000001D3842C7A10>","0","0","0","100","500000","None","None","Discrete(8)","MaskableDQN","MaskableDQN","[]","[]","64","100000","","","cuda","hard","","<stable_baselines3.common.vec_env.dummy_vec_env.DummyVecEnv object at 0x000001D3F0F34EC0>","deque([], maxlen=100)","deque([], maxlen=100)","0.05","0.3","1","0","LinearSchedule(start=1.0, end=0.05, end_fraction=0.3)","","0.99","1","15","0.00005","5000","FloatSchedule(ConstantSchedule(val=5e-05))","10","1","","1","","0","Dict('direction_to_goal': Box(-1.0, 1.0, (2,), float32), 'distance_to_goal': Box(0.0, 1.0, (1,), float32), 'terrain_patch': Box(0.0, 1.0, (13, 13, 1), float32))","False","MultiInputPolicy","<class 'stable_baselines3.dqn.policies.MultiInputPolicy'>","{}","QNetwork(
+  (features_extractor): CombinedExtractor(
+    (extractors): ModuleDict(
+      (direction_to_goal): Flatten(start_dim=1, end_dim=-1)
+      (distance_to_goal): Flatten(start_dim=1, end_dim=-1)
+      (terrain_patch): Flatten(start_dim=1, end_dim=-1)
+    )
+  )
+  (q_net): Sequential(
+    (0): Linear(in_features=172, out_features=64, bias=True)
+    (1): ReLU()
+    (2): Linear(in_features=64, out_features=64, bias=True)
+    (3): ReLU()
+    (4): Linear(in_features=64, out_features=8, bias=True)
+  )
+)","QNetwork(
+  (features_extractor): CombinedExtractor(
+    (extractors): ModuleDict(
+      (direction_to_goal): Flatten(start_dim=1, end_dim=-1)
+      (distance_to_goal): Flatten(start_dim=1, end_dim=-1)
+      (terrain_patch): Flatten(start_dim=1, end_dim=-1)
+    )
+  )
+  (q_net): Sequential(
+    (0): Linear(in_features=172, out_features=64, bias=True)
+    (1): ReLU()
+    (2): Linear(in_features=64, out_features=64, bias=True)
+    (3): ReLU()
+    (4): Linear(in_features=64, out_features=8, bias=True)
+  )
+)","<mars_rl_project.masking.masked_replay_buffer.MaskedDictReplayBuffer object at 0x000001D3F0F352B0>","<class 'mars_rl_project.masking.masked_replay_buffer.MaskedDictReplayBuffer'>","{}","","","","-1","None","1788602063168753400","","500","1","D:\MarsPath\logs","500000","TrainFreq(frequency=4, unit=<TrainFrequencyUnit.STEP: 'step'>)","False","False","1","","true","30.25","111.55","499874","34.26","110.544","0.05","400","","","","","","0.00005","0.7932911","",""
+"dqn_maskedterrain_medium","finished","-","","","2026-09-05T09:54:08.000Z","1258","","1","False","0","[ True]","OrderedDict({'direction_to_goal': array([[-0.31622776, -0.9486833 ]], dtype=float32), 'distance_to_goal': array([[0.4472136]], dtype=float32), 'terrain_patch': array([[[[0.        ],
+         [0.        ],
+         [0.        ],
+         [0.33333334],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.33333334],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.6666667 ],
+         [0.        ]],
+
+        [[0.33333334],
+         [0.33333334],
+         [0.        ],
+         [0.33333334],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [1.        ],
+         [0.        ]],
+
+        [[0.33333334],
+         [0.6666667 ],
+         [0.6666667 ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.6666667 ],
+         [0.        ],
+         [0.6666667 ],
+         [0.        ],
+         [0.        ]],
+
+        [[0.        ],
+         [0.        ],
+         [0.        ],
+         [0.33333334],
+         [1.        ],
+         [0.        ],
+         [0.33333334],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.6666667 ],
+         [0.        ],
+         [0.33333334]],
+
+        [[0.33333334],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [1.        ],
+         [1.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ]],
+
+        [[0.        ],
+         [0.6666667 ],
+         [0.        ],
+         [1.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ]],
+
+        [[0.        ],
+         [0.6666667 ],
+         [0.        ],
+         [0.        ],
+         [0.6666667 ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ]],
+
+        [[0.33333334],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.6666667 ]],
+
+        [[0.        ],
+         [0.6666667 ],
+         [0.6666667 ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.33333334],
+         [0.6666667 ],
+         [0.        ],
+         [0.33333334]],
+
+        [[0.        ],
+         [1.        ],
+         [1.        ],
+         [0.        ],
+         [0.        ],
+         [0.6666667 ],
+         [0.6666667 ],
+         [0.        ],
+         [0.6666667 ],
+         [0.33333334],
+         [0.        ],
+         [0.        ],
+         [0.        ]],
+
+        [[0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.6666667 ],
+         [0.6666667 ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.6666667 ],
+         [1.        ],
+         [0.        ],
+         [0.        ]],
+
+        [[0.        ],
+         [0.        ],
+         [0.        ],
+         [0.6666667 ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.6666667 ]],
+
+        [[0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ]]]], dtype=float32)})","None","<stable_baselines3.common.logger.Logger object at 0x000002734D897A10>","0","0","0","100","500000","None","None","Discrete(8)","MaskableDQN","MaskableDQN","[]","[]","64","100000","","","cuda","medium","","<stable_baselines3.common.vec_env.dummy_vec_env.DummyVecEnv object at 0x000002733A654EC0>","deque([], maxlen=100)","deque([], maxlen=100)","0.05","0.3","1","0","LinearSchedule(start=1.0, end=0.05, end_fraction=0.3)","","0.99","1","15","0.00005","5000","FloatSchedule(ConstantSchedule(val=5e-05))","10","1","","1","","0","Dict('direction_to_goal': Box(-1.0, 1.0, (2,), float32), 'distance_to_goal': Box(0.0, 1.0, (1,), float32), 'terrain_patch': Box(0.0, 1.0, (13, 13, 1), float32))","False","MultiInputPolicy","<class 'stable_baselines3.dqn.policies.MultiInputPolicy'>","{}","QNetwork(
+  (features_extractor): CombinedExtractor(
+    (extractors): ModuleDict(
+      (direction_to_goal): Flatten(start_dim=1, end_dim=-1)
+      (distance_to_goal): Flatten(start_dim=1, end_dim=-1)
+      (terrain_patch): Flatten(start_dim=1, end_dim=-1)
+    )
+  )
+  (q_net): Sequential(
+    (0): Linear(in_features=172, out_features=64, bias=True)
+    (1): ReLU()
+    (2): Linear(in_features=64, out_features=64, bias=True)
+    (3): ReLU()
+    (4): Linear(in_features=64, out_features=8, bias=True)
+  )
+)","QNetwork(
+  (features_extractor): CombinedExtractor(
+    (extractors): ModuleDict(
+      (direction_to_goal): Flatten(start_dim=1, end_dim=-1)
+      (distance_to_goal): Flatten(start_dim=1, end_dim=-1)
+      (terrain_patch): Flatten(start_dim=1, end_dim=-1)
+    )
+  )
+  (q_net): Sequential(
+    (0): Linear(in_features=172, out_features=64, bias=True)
+    (1): ReLU()
+    (2): Linear(in_features=64, out_features=64, bias=True)
+    (3): ReLU()
+    (4): Linear(in_features=64, out_features=8, bias=True)
+  )
+)","<mars_rl_project.masking.masked_replay_buffer.MaskedDictReplayBuffer object at 0x000002733A6552B0>","<class 'mars_rl_project.masking.masked_replay_buffer.MaskedDictReplayBuffer'>","{}","","","","-1","None","1788602051724540000","","500","1","D:\MarsPath\logs","500000","TrainFreq(frequency=4, unit=<TrainFrequencyUnit.STEP: 'step'>)","False","False","1","","true","29.7","111.33","499957","31.85","111.035","0.05","399","","","","","","0.00005","0.03094903","",""
+"dqn_maskedterrain_easy","finished","-","","","2026-09-05T09:53:56.000Z","1248","","1","False","0","[ True]","OrderedDict({'direction_to_goal': array([[-0.80417615, -0.5943911 ]], dtype=float32), 'distance_to_goal': array([[0.40447497]], dtype=float32), 'terrain_patch': array([[[[0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.6666667 ],
+         [0.6666667 ],
+         [0.        ],
+         [0.        ],
+         [0.        ]],
+
+        [[0.        ],
+         [0.        ],
+         [0.6666667 ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.33333334],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ]],
+
+        [[0.33333334],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.6666667 ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ]],
+
+        [[0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.33333334],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.33333334],
+         [0.        ],
+         [0.        ]],
+
+        [[0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.33333334],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ]],
+
+        [[0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ]],
+
+        [[0.        ],
+         [0.        ],
+         [0.33333334],
+         [0.6666667 ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.6666667 ],
+         [0.        ],
+         [0.6666667 ],
+         [0.        ]],
+
+        [[0.6666667 ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.6666667 ],
+         [0.        ]],
+
+        [[0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ]],
+
+        [[0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.33333334],
+         [0.6666667 ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ]],
+
+        [[0.        ],
+         [0.6666667 ],
+         [0.        ],
+         [0.6666667 ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ]],
+
+        [[0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.33333334],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.33333334],
+         [0.        ]],
+
+        [[0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.        ],
+         [0.33333334],
+         [0.6666667 ],
+         [0.        ],
+         [0.        ],
+         [0.        ]]]], dtype=float32)})","None","<stable_baselines3.common.logger.Logger object at 0x000002826B0DBA10>","0","0","0","100","500000","None","None","Discrete(8)","MaskableDQN","MaskableDQN","[]","[]","64","100000","","","cuda","easy","","<stable_baselines3.common.vec_env.dummy_vec_env.DummyVecEnv object at 0x0000028257E20EC0>","deque([], maxlen=100)","deque([], maxlen=100)","0.05","0.3","1","0","LinearSchedule(start=1.0, end=0.05, end_fraction=0.3)","","0.99","1","15","0.00005","5000","FloatSchedule(ConstantSchedule(val=5e-05))","10","1","","1","","0","Dict('direction_to_goal': Box(-1.0, 1.0, (2,), float32), 'distance_to_goal': Box(0.0, 1.0, (1,), float32), 'terrain_patch': Box(0.0, 1.0, (13, 13, 1), float32))","False","MultiInputPolicy","<class 'stable_baselines3.dqn.policies.MultiInputPolicy'>","{}","QNetwork(
+  (features_extractor): CombinedExtractor(
+    (extractors): ModuleDict(
+      (direction_to_goal): Flatten(start_dim=1, end_dim=-1)
+      (distance_to_goal): Flatten(start_dim=1, end_dim=-1)
+      (terrain_patch): Flatten(start_dim=1, end_dim=-1)
+    )
+  )
+  (q_net): Sequential(
+    (0): Linear(in_features=172, out_features=64, bias=True)
+    (1): ReLU()
+    (2): Linear(in_features=64, out_features=64, bias=True)
+    (3): ReLU()
+    (4): Linear(in_features=64, out_features=8, bias=True)
+  )
+)","QNetwork(
+  (features_extractor): CombinedExtractor(
+    (extractors): ModuleDict(
+      (direction_to_goal): Flatten(start_dim=1, end_dim=-1)
+      (distance_to_goal): Flatten(start_dim=1, end_dim=-1)
+      (terrain_patch): Flatten(start_dim=1, end_dim=-1)
+    )
+  )
+  (q_net): Sequential(
+    (0): Linear(in_features=172, out_features=64, bias=True)
+    (1): ReLU()
+    (2): Linear(in_features=64, out_features=64, bias=True)
+    (3): ReLU()
+    (4): Linear(in_features=64, out_features=8, bias=True)
+  )
+)","<mars_rl_project.masking.masked_replay_buffer.MaskedDictReplayBuffer object at 0x0000028257E212B0>","<class 'mars_rl_project.masking.masked_replay_buffer.MaskedDictReplayBuffer'>","{}","","","","-1","None","1788602040128587300","","500","1","D:\MarsPath\logs","500000","TrainFreq(frequency=4, unit=<TrainFrequencyUnit.STEP: 'step'>)","False","False","1","","true","30.7","111.43","499899","31.59","110.976","0.05","402","","","","","","0.00005","0.12470352","",""

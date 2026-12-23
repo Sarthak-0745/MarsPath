@@ -65,12 +65,14 @@ class MarsTerrainEnv(gym.Env):
         grid_size: int = 50,
         max_steps: int = 200,
         render_mode: str | None = None,
+        time_bonus: bool = False,  # NEW: enable time-based reward bonus
     ):
         super().__init__()
         self.difficulty = difficulty
         self.grid_size = grid_size
         self.max_steps = max_steps
         self.render_mode = render_mode
+        self.time_bonus = time_bonus  # NEW
 
         self.action_space = spaces.Discrete(8)
 
@@ -162,6 +164,15 @@ class MarsTerrainEnv(gym.Env):
 
             if self._pos == self._goal:
                 reward = REWARD_GOAL
+                
+                # Time bonus: reward faster goal reaching (only if enabled)
+                if self.time_bonus:
+                    # Max bonus: +50 for reaching in 0 steps (impossible, but scales)
+                    # Min bonus: 0 for reaching at or after 100 steps
+                    if self._steps < 100:
+                        time_bonus = 50 - (self._steps // 2)
+                        reward += time_bonus
+                
                 terminated = True
                 reason = "success"
             else:
