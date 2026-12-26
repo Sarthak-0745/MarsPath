@@ -1,0 +1,49 @@
+test,method,success_percent,sd_over_5_seeds
+corrected_maps,planner with map memory,100.0,
+corrected_maps,simple rule + mask,98.0,
+cup_3x3,planner with map memory,100.0,
+cup_3x3,simple rule + mask,100.0,
+cup_5x5,planner with map memory,100.0,
+cup_5x5,simple rule + mask,0.0,
+cup_9x8,planner with map memory,100.0,
+cup_9x8,simple rule + mask,0.0,
+cup_15x12,planner with map memory,100.0,
+cup_15x12,simple rule + mask,0.0,
+cup_21x15,planner with map memory,100.0,
+cup_21x15,simple rule + mask,0.0,
+corrected_maps,"DQN easy, baseline",80.0,2.8
+5_cup_traps,"DQN easy, baseline",28.0,30.3
+corrected_maps,"DQN medium, baseline",53.6,27.4
+5_cup_traps,"DQN medium, baseline",0.0,0.0
+corrected_maps,"DQN hard, baseline",12.8,1.8
+5_cup_traps,"DQN hard, baseline",0.0,0.0
+corrected_maps,"PPO easy, baseline",66.4,7.1
+5_cup_traps,"PPO easy, baseline",16.0,16.7
+corrected_maps,"PPO medium, baseline",58.0,7.6
+5_cup_traps,"PPO medium, baseline",0.0,0.0
+corrected_maps,"PPO hard, baseline",45.6,5.2
+5_cup_traps,"PPO hard, baseline",4.0,8.9
+corrected_maps,"DQN easy, history mask",86.4,2.6
+5_cup_traps,"DQN easy, history mask",16.0,8.9
+corrected_maps,"DQN medium, history mask",64.8,11.5
+5_cup_traps,"DQN medium, history mask",20.0,14.1
+corrected_maps,"DQN hard, history mask",35.6,7.1
+5_cup_traps,"DQN hard, history mask",68.0,22.8
+corrected_maps,"PPO easy, history mask",87.2,3.0
+5_cup_traps,"PPO easy, history mask",16.0,8.9
+corrected_maps,"PPO medium, history mask",88.4,2.6
+5_cup_traps,"PPO medium, history mask",12.0,11.0
+corrected_maps,"PPO hard, history mask",86.0,1.4
+5_cup_traps,"PPO hard, history mask",20.0,0.0
+corrected_maps,"DQN easy, history + terrain mask",97.2,1.1
+5_cup_traps,"DQN easy, history + terrain mask",24.0,8.9
+corrected_maps,"DQN medium, history + terrain mask",97.2,1.1
+5_cup_traps,"DQN medium, history + terrain mask",32.0,17.9
+corrected_maps,"DQN hard, history + terrain mask",97.6,0.9
+5_cup_traps,"DQN hard, history + terrain mask",24.0,8.9
+corrected_maps,"PPO easy, history + terrain mask",96.8,1.1
+5_cup_traps,"PPO easy, history + terrain mask",24.0,8.9
+corrected_maps,"PPO medium, history + terrain mask",97.6,0.9
+5_cup_traps,"PPO medium, history + terrain mask",20.0,0.0
+corrected_maps,"PPO hard, history + terrain mask",97.2,1.1
+5_cup_traps,"PPO hard, history + terrain mask",20.0,0.0
